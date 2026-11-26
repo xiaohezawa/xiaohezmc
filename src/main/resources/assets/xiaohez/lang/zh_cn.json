@@ -1,0 +1,14 @@
+{
+  "entity.xiaohez.qi": "写着启的大铁块",
+  "item.xiaohez.qi_item": "启",
+  "effect.xiaohez.qi_effect": "启的诅咒",
+  "command.xiaohez.config.qi_range.current": "当前 qi_range = %s 格",
+  "command.xiaohez.config.qi_range.set": "已将 qi_range 设置为 %s 格",
+  "command.xiaohez.config.qi_effect_interval.current": "当前 qi_effect_interval = %s tick（约 %s 秒）",
+  "command.xiaohez.config.qi_effect_interval.set": "已将 qi_effect_interval 设置为 %s tick（约 %s 秒）",
+  "command.xiaohez.config.qi_effect_duration.current": "当前 qi_effect_duration = %s tick（约 %s 秒）",
+  "command.xiaohez.config.qi_effect_duration.set": "已将 qi_effect_duration 设置为 %s tick（约 %s 秒）",
+  "message.xiaohez.qileashed": "%s被启拴住了！",
+  "death.attack.xiaohez.qi_effect": "%1$s被启砸死了",
+  "death.attack.xiaohez.qi_effect.player": "%1$s被启砸死了"
+}

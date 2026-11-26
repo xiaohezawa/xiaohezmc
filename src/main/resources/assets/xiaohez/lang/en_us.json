@@ -1,0 +1,14 @@
+{
+  "entity.xiaohez.qi": "seven",
+  "item.xiaohez.qi_item": "Qi",
+  "effect.xiaohez.qi_effect": "Curse of Qi",
+  "command.xiaohez.config.qi_range.current": "Current qi_range = %s blocks",
+  "command.xiaohez.config.qi_range.set": "qi_range has been set to %s blocks",
+  "command.xiaohez.config.qi_effect_interval.current": "Current qi_effect_interval = %s ticks (~%s s)",
+  "command.xiaohez.config.qi_effect_interval.set": "qi_effect_interval has been set to %s ticks (~%s s)",
+  "command.xiaohez.config.qi_effect_duration.current": "Current qi_effect_duration = %s ticks (~%s s)",
+  "command.xiaohez.config.qi_effect_duration.set": "qi_effect_duration has been set to %s ticks (~%s s)",
+  "message.xiaohez.qileashed": "%s was leashed by Qi!",
+  "death.attack.xiaohez.qi_effect": "%1$s was crushed by Qi!",
+  "death.attack.xiaohez.qi_effect.player": "%1$s was crushed by Qi!"
+}

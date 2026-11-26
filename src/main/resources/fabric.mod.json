@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "xiaohez",
+  "version": "${version}",
+  "name": "XiaohezMC",
+  "description": "Adds the qi block entity, the qi spawn item, and the /xhz config command.",
+  "authors": [
+    "Xahz"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "bck.xahz.fabricmc.demo.def.XiaohezMod"
+    ],
+    "client": [
+      "bck.xahz.fabricmc.demo.def.client.XiaohezClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
