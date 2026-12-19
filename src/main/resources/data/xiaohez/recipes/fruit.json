@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "NNN", "NNN", "NNN" ],
+  "key": { "N": { "item": "minecraft:netherite_block" } },
+  "result": { "item": "xiaohez:fruit", "count": 1 }
+}

@@ -1,0 +1,15 @@
+{
+  "parent": "xiaohez:angry",
+  "display": {
+    "icon": { "item": "xiaohez:fruit" },
+    "title": { "translate": "advancements.xiaohez.really_angry.title" },
+    "description": { "translate": "advancements.xiaohez.really_angry.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:impossible" }
+  }
+}

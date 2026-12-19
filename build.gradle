@@ -26,6 +26,10 @@ repositories {
         name = 'AliyunCentral'
         url = 'https://maven.aliyun.com/repository/central'
     }
+    // 可选联动的四个模组：只用于编译期，运行时全部不带。
+    maven { name = 'TerraformersMC'; url = 'https://maven.terraformersmc.com/releases' }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me/' }
+    maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' }
 }
 
 dependencies {
@@ -34,6 +38,13 @@ dependencies {
 
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // 全部是可选依赖：只在编译期存在，不写进运行时依赖。
+    // 用本地 jar 而不是 maven 坐标，是为了绕开离线环境里拉不到的传递依赖仓库。
+    modCompileOnly files('libs/modmenu-7.2.2.jar')
+    modCompileOnly files('libs/cloth-config-11.1.118.jar')
+    modCompileOnly files('libs/jei-15.75.0.244.jar')
+    modCompileOnly files('libs/emi-1.1.24.jar')
 }
 
 processResources {
@@ -66,6 +77,16 @@ publishing {
     publications {
         create('mavenJava', MavenPublication) {
             from components.java
+        }
+    }
+}
+
+// 沙箱只有 ~2GB 内存，开发服务端默认堆太小会 OOM。
+loom {
+    runs {
+        server {
+            vmArg "-Xmx850m"
+            vmArg "-XX:MaxMetaspaceSize=320m"
         }
     }
 }

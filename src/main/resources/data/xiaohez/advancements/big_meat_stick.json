@@ -1,0 +1,22 @@
+{
+  "parent": "xiaohez:root",
+  "display": {
+    "icon": { "item": "xiaohez:sausage" },
+    "title": { "translate": "advancements.xiaohez.big_meat_stick.title" },
+    "description": { "translate": "advancements.xiaohez.big_meat_stick.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sausage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": [ "xiaohez:sausage", "xiaohez:golden_sausage", "xiaohez:netherite_sausage" ] }
+        ]
+      }
+    }
+  }
+}

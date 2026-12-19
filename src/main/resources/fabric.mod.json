@@ -3,7 +3,7 @@
   "id": "xiaohez",
   "version": "${version}",
   "name": "XiaohezMC",
-  "description": "Adds the qi block entity, the qi spawn item, and the /xhz config command.",
+  "description": "然后你就被启拴住了。",
   "authors": [
     "Xahz"
   ],
@@ -15,6 +15,15 @@
     ],
     "client": [
       "bck.xahz.fabricmc.demo.def.client.XiaohezClient"
+    ],
+    "modmenu": [
+      "bck.xahz.fabricmc.demo.def.client.config.XiaohezModMenuIntegration"
+    ],
+    "jei_mod_plugin": [
+      "bck.xahz.fabricmc.demo.def.compat.jei.XiaohezJeiPlugin"
+    ],
+    "emi": [
+      "bck.xahz.fabricmc.demo.def.compat.emi.XiaohezEmiPlugin"
     ]
   },
   "depends": {
@@ -22,5 +31,18 @@
     "minecraft": "~1.20.1",
     "java": ">=17",
     "fabric-api": "*"
+  },
+  "mixins": [
+    "xiaohez.mixins.json",
+    {
+      "config": "xiaohez.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "suggests": {
+    "modmenu": "*",
+    "cloth-config": "*",
+    "jei": "*",
+    "emi": "*"
   }
 }

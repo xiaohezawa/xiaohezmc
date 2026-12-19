@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ " C ", "CGC", " C " ],
+  "key": {
+    "C": { "item": "minecraft:coal" },
+    "G": { "item": "minecraft:gunpowder" }
+  },
+  "result": { "item": "xiaohez:mhc", "count": 4 }
+}

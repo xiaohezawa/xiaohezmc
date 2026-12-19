@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    " X "
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:trident"
+    },
+    "X": {
+      "item": "xiaohez:empty_magicbook"
+    }
+  },
+  "result": {
+    "item": "xiaohez:magicbook",
+    "count": 1,
+    "nbt": "{Spell:\"lightning\",Level:1}"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BXB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bone_block"
+    },
+    "X": {
+      "item": "xiaohez:empty_magicbook"
+    }
+  },
+  "result": {
+    "item": "xiaohez:magicbook",
+    "count": 1,
+    "nbt": "{Spell:\"summon\",Level:1}"
+  }
+}

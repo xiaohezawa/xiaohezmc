@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "HXO",
+    "CCC"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "H": {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    "X": {
+      "item": "xiaohez:empty_magicbook"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "C": {
+      "item": "minecraft:coarse_dirt"
+    }
+  },
+  "result": {
+    "item": "xiaohez:magicbook",
+    "count": 1,
+    "nbt": "{Spell:\"quake_palm\",Level:1}"
+  }
+}

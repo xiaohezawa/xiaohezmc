@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xiaohez:magicbook",
+          "functions": [ { "function": "minecraft:set_nbt", "tag": "{Spell:\"torrent\",Level:1}" } ]
+        }
+      ]
+    },
+    {
+      "rolls": { "min": 2, "max": 4 },
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:gold_nugget", "weight": 8, "functions": [ { "function": "minecraft:set_count", "count": { "min": 2, "max": 8 } } ] },
+        { "type": "minecraft:item", "name": "minecraft:quartz", "weight": 6, "functions": [ { "function": "minecraft:set_count", "count": { "min": 2, "max": 6 } } ] },
+        { "type": "minecraft:item", "name": "xiaohez:end_sausage", "weight": 2 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "xiaohez:cast_spell",
+  "display": {
+    "icon": {
+      "item": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancements.xiaohez.spell_cast.title"
+    },
+    "description": {
+      "translate": "advancements.xiaohez.spell_cast.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

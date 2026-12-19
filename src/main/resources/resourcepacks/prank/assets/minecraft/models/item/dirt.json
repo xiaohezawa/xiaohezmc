@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/dirt",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "xiaohez:item/fake_dirt"
+    }
+  ]
+}

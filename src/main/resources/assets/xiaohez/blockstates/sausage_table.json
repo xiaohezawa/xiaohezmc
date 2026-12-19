@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "xiaohez:block/sausage_table"
+    },
+    "lit=true": {
+      "model": "xiaohez:block/sausage_table"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "xiaohez:sausage_making",
+  "category": "food",
+  "group": "sausage",
+  "ingredient": {
+    "item": "minecraft:beef"
+  },
+  "result": "xiaohez:sausage",
+  "experience": 0.35,
+  "cookingtime": 120
+}

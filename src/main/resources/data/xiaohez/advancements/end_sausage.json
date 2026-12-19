@@ -1,0 +1,20 @@
+{
+  "parent": "xiaohez:end_root",
+  "display": {
+    "icon": { "item": "xiaohez:end_sausage" },
+    "title": { "translate": "advancements.xiaohez.end_sausage.title" },
+    "description": { "translate": "advancements.xiaohez.end_sausage.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "end_sausage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [ { "items": [ "xiaohez:end_sausage" ] } ]
+      }
+    }
+  }
+}

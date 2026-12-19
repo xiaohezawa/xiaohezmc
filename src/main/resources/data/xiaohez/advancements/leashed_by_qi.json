@@ -1,0 +1,15 @@
+{
+  "parent": "xiaohez:root",
+  "display": {
+    "icon": { "item": "minecraft:lead" },
+    "title": { "translate": "advancements.xiaohez.leashed_by_qi.title" },
+    "description": { "translate": "advancements.xiaohez.leashed_by_qi.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:impossible" }
+  }
+}

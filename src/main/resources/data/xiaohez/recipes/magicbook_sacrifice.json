@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    " B "
+  ],
+  "key": {
+    "G": {
+      "item": "xiaohez:life_gem"
+    },
+    "B": {
+      "item": "xiaohez:empty_magicbook"
+    }
+  },
+  "result": {
+    "item": "xiaohez:magicbook",
+    "count": 1,
+    "nbt": "{Spell:\"sacrifice\",Level:1}"
+  }
+}

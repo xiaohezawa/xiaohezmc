@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    " G ",
+    " S "
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "item": "xiaohez:life_gem"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "xiaohez:diamond_wand"
+  }
+}

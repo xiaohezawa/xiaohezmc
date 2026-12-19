@@ -1,0 +1,37 @@
+{
+  "parent": "xiaohez:root",
+  "display": {
+    "icon": {
+      "item": "xiaohez:wood_wand"
+    },
+    "title": {
+      "translate": "advancements.xiaohez.magic_cat.title"
+    },
+    "description": {
+      "translate": "advancements.xiaohez.magic_cat.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "xiaohez:wood_wand",
+              "xiaohez:copper_wand",
+              "xiaohez:iron_wand",
+              "xiaohez:golden_wand",
+              "xiaohez:diamond_wand",
+              "xiaohez:netherite_wand"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

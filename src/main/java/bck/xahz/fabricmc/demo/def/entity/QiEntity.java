@@ -3,10 +3,12 @@ package bck.xahz.fabricmc.demo.def.entity;
 import bck.xahz.fabricmc.demo.def.config.XiaohezConfig;
 import bck.xahz.fabricmc.demo.def.effect.ModEffects;
 import bck.xahz.fabricmc.demo.def.effect.QiEffect;
+import bck.xahz.fabricmc.demo.def.advancement.ModAdvancements;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Entity.RemovalReason;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import bck.xahz.fabricmc.demo.def.damage.QuakePalmDamageSource;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.data.DataTracker;
@@ -15,6 +17,8 @@ import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -32,8 +36,9 @@ import java.util.UUID;
  * The "big iron block with qi written on it" entity.
  *
  * <p>Extends {@link MobEntity} so it has full physics: gravity, block
- * collisions and a real hitbox. It never moves on its own and is
- * indestructible (except void damage).</p>
+ * collisions and a real hitbox. It never moves on its own, but it is a real
+ * mob: 100 HP, and it can be beaten down like any other mob (it drops 7 dirt
+ * when killed).</p>
  *
  * <p>While a player is within {@code qi_range} blocks, they receive
  * Slowness II and Blindness. Both effects are continuously refreshed. When
@@ -52,6 +57,7 @@ public class QiEntity extends MobEntity {
     private static final int REFRESH_PADDING_TICKS = 5;
     private static final int SLOWNESS_AMPLIFIER = 1; // Slowness II
     private static final int BLINDNESS_AMPLIFIER = 0; // Blindness I
+    private static final int WEAKNESS_AMPLIFIER = 0; // Weakness I（近战每级 -4 伤害）
 
     /**
      * Minimum interval between "X被启拴住了！" announcements, shared by all
@@ -71,7 +77,7 @@ public class QiEntity extends MobEntity {
 
     public static DefaultAttributeContainer.Builder createQiAttributes() {
         return MobEntity.createMobAttributes()
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, 20.0)
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 100.0)
                 .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.0)
                 .add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 1.0);
     }
@@ -97,7 +103,7 @@ public class QiEntity extends MobEntity {
     }
 
     private void tickAura(ServerWorld serverWorld) {
-        double range = XiaohezConfig.getQiRange();
+        double range = XiaohezConfig.qi().range;
         double rangeSquared = range * range;
         Set<UUID> currentPlayers = new HashSet<>();
         List<Integer> affectedIds = new ArrayList<>();
@@ -189,14 +195,20 @@ public class QiEntity extends MobEntity {
     }
 
     private void applyEffectsInRange(ServerPlayerEntity player) {
+        // 第一次被启拴住就给「被启拴住了……」进度（重复调用是安全的）。
+        ModAdvancements.grant(player, "leashed_by_qi", "code");
+
         int refresh = EFFECT_DURATION_TICKS + REFRESH_PADDING_TICKS;
         player.addStatusEffect(new StatusEffectInstance(
                 StatusEffects.SLOWNESS, refresh, SLOWNESS_AMPLIFIER, false, false, true));
         player.addStatusEffect(new StatusEffectInstance(
                 StatusEffects.BLINDNESS, refresh, BLINDNESS_AMPLIFIER, false, false, true));
+        // 虚弱：让被拴住的玩家很难靠近战反打把它打死。
+        player.addStatusEffect(new StatusEffectInstance(
+                StatusEffects.WEAKNESS, refresh, WEAKNESS_AMPLIFIER, false, false, true));
         player.addStatusEffect(new StatusEffectInstance(
                 ModEffects.QI_EFFECT,
-                XiaohezConfig.getQiEffectDurationTicks() + REFRESH_PADDING_TICKS,
+                XiaohezConfig.qi().effectDurationTicks + REFRESH_PADDING_TICKS,
                 0, false, false, true));
 
         // Remember which block is poisoning this player for kill attribution.
@@ -209,8 +221,10 @@ public class QiEntity extends MobEntity {
         player.addStatusEffect(new StatusEffectInstance(
                 StatusEffects.BLINDNESS, EFFECT_DURATION_TICKS, BLINDNESS_AMPLIFIER, false, false, true));
         player.addStatusEffect(new StatusEffectInstance(
+                StatusEffects.WEAKNESS, EFFECT_DURATION_TICKS, WEAKNESS_AMPLIFIER, false, false, true));
+        player.addStatusEffect(new StatusEffectInstance(
                 ModEffects.QI_EFFECT,
-                XiaohezConfig.getQiEffectDurationTicks(),
+                XiaohezConfig.qi().effectDurationTicks,
                 0, false, false, true));
 
         // Keep attribution alive while the residual effect is ticking down.
@@ -224,13 +238,22 @@ public class QiEntity extends MobEntity {
         super.remove(reason);
     }
 
+    /**
+     * 「写着启的大铁块」只吃「老吴撼地掌」这一种伤害，别的途径一律免疫；
+     * 虚空例外，不然掉进去就永远卡在那里了。
+     */
     @Override
-    public boolean damage(DamageSource source, float amount) {
-        // Indestructible block; only void damage can remove it.
-        if (source.isOf(DamageTypes.OUT_OF_WORLD)) {
-            return super.damage(source, amount);
+    public boolean isInvulnerableTo(DamageSource source) {
+        if (source instanceof QuakePalmDamageSource) {
+            return false;
         }
-        return false;
+        return !source.getTypeRegistryEntry().matchesKey(DamageTypes.OUT_OF_WORLD);
+    }
+
+    @Override
+    protected void dropLoot(DamageSource source, boolean causedByPlayer) {
+        // 被击败后掉落 7 个泥土（不给原版掉落表，直接掉）。
+        this.dropStack(new ItemStack(Items.DIRT, 7));
     }
 
     @Override

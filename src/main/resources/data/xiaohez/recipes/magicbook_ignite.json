@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DDD",
+    "DXD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "X": {
+      "item": "xiaohez:empty_magicbook"
+    }
+  },
+  "result": {
+    "item": "xiaohez:magicbook",
+    "count": 1,
+    "nbt": "{Spell:\"ignite\",Level:1}"
+  }
+}

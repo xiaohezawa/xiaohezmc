@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G",
+    "W"
+  ],
+  "key": {
+    "G": { "item": "xiaohez:life_gem" },
+    "W": { "item": "minecraft:crafting_table" }
+  },
+  "result": { "item": "xiaohez:checker" }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "xiaohez:big_meat_stick",
+  "display": {
+    "icon": { "item": "xiaohez:golden_sausage" },
+    "title": { "translate": "advancements.xiaohez.golden_glow.title" },
+    "description": { "translate": "advancements.xiaohez.golden_glow.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "golden": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [ { "items": [ "xiaohez:golden_sausage" ] } ]
+      }
+    }
+  }
+}

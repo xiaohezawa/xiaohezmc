@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "bck.xahz.fabricmc.demo.def.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "MobEntityAccessor",
+    "BoatEntityAccessor",
+    "EntityMixin",
+    "BoatEntityMixin",
+    "MobEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

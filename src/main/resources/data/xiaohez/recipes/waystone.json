@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "SES", "SGS", "SSS" ],
+  "key": {
+    "S": { "item": "minecraft:stone" },
+    "E": { "item": "minecraft:ender_pearl" },
+    "G": { "item": "minecraft:gold_ingot" }
+  },
+  "result": { "item": "xiaohez:waystone", "count": 1 }
+}

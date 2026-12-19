@@ -1,0 +1,18 @@
+{
+  "type": "xiaohez:volando",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "layers": [
+        {
+          "block": "minecraft:lava",
+          "height": 32
+        }
+      ],
+      "biome": "xiaohez:volando",
+      "features": false,
+      "lakes": false,
+      "structure_overrides": []
+    }
+  }
+}

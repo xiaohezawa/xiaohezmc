@@ -1,0 +1,18 @@
+{
+  "display": {
+    "icon": { "item": "minecraft:end_stone" },
+    "title": { "translate": "advancements.xiaohez.end_root.title" },
+    "description": { "translate": "advancements.xiaohez.end_root.description" },
+    "frame": "task",
+    "background": "minecraft:textures/block/end_stone.png",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "enter_end": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": { "to": "minecraft:the_end" }
+    }
+  }
+}

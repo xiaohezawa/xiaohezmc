@@ -1,0 +1,15 @@
+{
+  "parent": "xiaohez:root",
+  "display": {
+    "icon": { "item": "minecraft:dragon_breath" },
+    "title": { "translate": "advancements.xiaohez.chaotic_poison.title" },
+    "description": { "translate": "advancements.xiaohez.chaotic_poison.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "code": { "trigger": "minecraft:impossible" }
+  }
+}

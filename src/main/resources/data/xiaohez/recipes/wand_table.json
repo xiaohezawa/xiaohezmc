@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "SOS",
+    "SSS"
+  ],
+  "key": {
+    "L": {
+      "item": "xiaohez:life_gem"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "S": {
+      "item": "minecraft:stone"
+    }
+  },
+  "result": {
+    "item": "xiaohez:wand_table"
+  }
+}

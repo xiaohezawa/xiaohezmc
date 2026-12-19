@@ -1,0 +1,20 @@
+{
+  "parent": "xiaohez:root",
+  "display": {
+    "icon": { "item": "xiaohez:fruit" },
+    "title": { "translate": "advancements.xiaohez.angry.title" },
+    "description": { "translate": "advancements.xiaohez.angry.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fruit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [ { "items": [ "xiaohez:fruit" ] } ]
+      }
+    }
+  }
+}

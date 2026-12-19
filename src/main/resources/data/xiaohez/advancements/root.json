@@ -1,0 +1,15 @@
+{
+  "display": {
+    "icon": { "item": "xiaohez:netherite_sausage" },
+    "title": { "translate": "advancements.xiaohez.root.title" },
+    "description": { "translate": "advancements.xiaohez.root.description" },
+    "frame": "task",
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tick": { "trigger": "minecraft:tick" }
+  }
+}

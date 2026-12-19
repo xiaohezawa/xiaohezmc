@@ -58,7 +58,7 @@ public class QiEffect extends StatusEffect {
         }
 
         long now = entity.getWorld().getTime();
-        int interval = XiaohezConfig.getQiEffectIntervalTicks();
+        int interval = XiaohezConfig.qi().effectIntervalTicks;
         Long lastDamage = LAST_DAMAGE_TICKS.get(entity.getUuid());
 
         if (lastDamage == null) {

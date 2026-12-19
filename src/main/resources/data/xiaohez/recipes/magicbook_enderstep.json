@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "xiaohez:empty_magicbook" },
+    { "item": "minecraft:ender_eye" },
+    { "item": "minecraft:ender_eye" },
+    { "item": "minecraft:chorus_fruit" },
+    { "item": "minecraft:chorus_fruit" }
+  ],
+  "result": {
+    "item": "xiaohez:magicbook",
+    "count": 1,
+    "nbt": "{Spell:\"enderstep\",Level:1}"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "xiaohez:big_meat_stick",
+  "display": {
+    "icon": { "item": "xiaohez:netherite_sausage" },
+    "title": { "translate": "advancements.xiaohez.remnant_sausage.title" },
+    "description": { "translate": "advancements.xiaohez.remnant_sausage.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "netherite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [ { "items": [ "xiaohez:netherite_sausage" ] } ]
+      }
+    }
+  }
+}

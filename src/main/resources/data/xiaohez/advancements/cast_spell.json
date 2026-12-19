@@ -1,0 +1,23 @@
+{
+  "parent": "xiaohez:magic_cat",
+  "display": {
+    "icon": {
+      "item": "xiaohez:wand_table"
+    },
+    "title": {
+      "translate": "advancements.xiaohez.cast_spell.title"
+    },
+    "description": {
+      "translate": "advancements.xiaohez.cast_spell.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/oak_planks",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "xiaohez:item/fake_oak_planks"
+    }
+  ]
+}
